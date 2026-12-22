@@ -33,6 +33,8 @@ def id2idx(ids: Union[List[int], torch.Tensor]):
   if not isinstance(ids, torch.Tensor):
     ids = torch.tensor(ids, dtype=torch.int64)
   ids = ids.to(torch.int64)
+  if ids.numel() == 0:
+    return ids.new_empty(0)
   max_id = torch.max(ids).item()
   id2idx = torch.zeros(max_id + 1, dtype=torch.int64, device=ids.device)
   id2idx[ids] = torch.arange(ids.size(0), dtype=torch.int64, device=ids.device)
